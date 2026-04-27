@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kanzul Ulum - মাল্টিডিসিপ্লিনারি লার্নিং প্ল্যাটফর্ম</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            color: #14532d;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            0% { opacity: 0; transform: translateX(-50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            0% { opacity: 0; transform: translateX(50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-fadeUp { animation: fadeUp 0.7s ease forwards; }
+        .animate-left { animation: fadeInLeft 0.6s ease forwards; }
+        .animate-right { animation: fadeInRight 0.6s ease forwards; }
+        .animate-zoom { animation: zoomIn 0.5s ease forwards; }
+        
+        .section {
+            padding: 80px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header - Menu Left, Logo Center, Login Right */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 32px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #22c55e;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .menu a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #166534;
+            transition: 0.3s;
+        }
+        
+        .menu a:hover { color: #22c55e; transform: translateY(-2px); }
+        
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 2px;
+            transition: all 0.3s;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .logo-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #166534;
+            letter-spacing: 0.5px;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.05);
+            animation: pulseGlow 1s infinite;
+        }
+        
+        .mobile-menu-btn { display: none; font-size: 1.8rem; cursor: pointer; color: #166534; }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-desc {
+            font-size: 1.15rem;
+            color: #14532d;
+            margin: 30px 0 28px;
+            line-height: 1.6;
+            background: rgba(255,255,255,0.8);
+            padding: 28px 32px;
+            border-radius: 28px;
+            border-left: 5px solid #22c55e;
+            box-shadow: 0 10px 25px -5px rgba(34,197,94,0.15);
+            backdrop-filter: blur(5px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(34,197,94,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            animation: pulseGlow 1s infinite;
+        }
+
+        /* Founder Card */
+        .founder-card {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 45px -12px rgba(34,197,94,0.2);
+            margin: 50px 0 30px;
+            border: 2px solid rgba(34,197,94,0.3);
+            transition: all 0.4s;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .founder-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px -12px rgba(34,197,94,0.35);
+        }
+        
+        .founder-img {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .founder-img img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #22c55e;
+            transition: all 0.4s;
+            animation: pulseGlow 2s infinite;
+        }
+        
+        .founder-img img:hover {
+            transform: scale(1.08) rotate(5deg);
+            border-color: #15803d;
+        }
+        
+        .founder-info h3 { font-size: 1.8rem; margin: 15px 0 12px; color: #166534; }
+        .founder-info p { margin: 8px 0; color: #14532d; }
+        
+        /* Social Links - 2 on sides, 2 below */
+        .social-wrapper {
+            margin-top: 25px;
+        }
+        
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .social-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: #166534;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            transform: translateY(-5px) scale(1.05);
+            gap: 15px;
+        }
+
+        /* Course Section */
+        .course-grid {
+            display: flex;
+            justify-content: center;
+            margin-top: 45px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.5s ease;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 40px -12px rgba(34,197,94,0.4);
+        }
+        
+        .course-thumb {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .course-card:hover .course-thumb { transform: scale(1.05); }
+        
+        .course-info { padding: 25px; }
+        .course-title { 
+            font-weight: 700; 
+            font-size: 1.25rem; 
+            margin-bottom: 20px;
+            color: #166534;
+            transition: all 0.3s;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 0 auto;
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.05);
+            animation: bounce 0.5s ease;
+        }
+
+        /* How to Buy Section */
+        .howto-box {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-radius: 32px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            margin: 40px 0;
+            transition: all 0.5s;
+            box-shadow: 0 20px 35px rgba(34,197,94,0.2);
+        }
+        
+        .howto-box:hover {
+            transform: scale(1.02) rotate(1deg);
+            box-shadow: 0 30px 45px rgba(34,197,94,0.35);
+        }
+        
+        .howto-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            transition: all 0.4s;
+        }
+
+        /* Swiper */
+        .swiper {
+            width: 100%;
+            padding: 30px 0 60px;
+        }
+        
+        .student-card {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border-radius: 32px;
+            padding: 32px 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(34,197,94,0.12);
+            transition: all 0.5s;
+            border: 1px solid rgba(34,197,94,0.2);
+        }
+        
+        .student-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(34,197,94,0.25);
+            border-color: #22c55e;
+        }
+        
+        .student-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 18px;
+            border: 3px solid #22c55e;
+            transition: all 0.4s;
+        }
+        
+        .student-card:hover .student-img {
+            transform: scale(1.05) rotate(3deg);
+            border-color: #15803d;
+        }
+        
+        .stars { color: #fbbf24; margin: 12px 0; font-size: 1.1rem; letter-spacing: 3px; }
+        
+        .swiper-pagination-bullet {
+            background: #22c55e !important;
+            width: 12px !important;
+            height: 12px !important;
+            transition: all 0.3s;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: #15803d !important;
+            width: 30px !important;
+            border-radius: 10px !important;
+            animation: pulseGlow 1s infinite;
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            display: none !important;
+        }
+
+        /* Blog Section - 3 Posts */
+        .blog-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        
+        .blog-post {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px rgba(34,197,94,0.2);
+        }
+        
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .blog-post:hover .blog-img {
+            transform: scale(1.05);
+        }
+        
+        .blog-content {
+            padding: 22px;
+        }
+        
+        .blog-content h3 {
+            color: #166534;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .blog-content p {
+            color: #14532d;
+            line-height: 1.5;
+        }
+        
+        .show-more-btn {
+            background: transparent;
+            border: 2px solid #22c55e;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #166534;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+        
+        .show-more-btn:hover {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            transform: scale(1.03);
+            border-color: transparent;
+        }
+
+        /* Contact Form */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border-radius: 40px;
+            padding: 45px;
+            box-shadow: 0 20px 35px rgba(34,197,94,0.1);
+        }
+        
+        .contact-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            padding: 15px 22px;
+            border-radius: 60px;
+            border: 2px solid #bbf7d0;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #22c55e;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+            transform: scale(1.01);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+            animation: pulseGlow 1s infinite;
+        }
+        
+        .info-side {
+            flex: 1;
+        }
+        
+        .info-side h3 {
+            color: #166534;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .info-side p {
+            margin: 15px 0;
+            color: #14532d;
+        }
+        
+        .info-side iframe {
+            border-radius: 24px;
+            margin-top: 20px;
+            width: 100%;
+            height: 220px;
+            border: 2px solid #bbf7d0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #064e3b;
+            color: #dcfce7;
+            padding: 48px 32px 24px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .footer-col { flex: 1; min-width: 180px; }
+        .footer-logo { 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #86efac, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .footer-social i { font-size: 1.6rem; margin-right: 20px; cursor: pointer; transition: 0.3s; }
+        .footer-social i:hover { color: #22c55e; transform: translateY(-5px) scale(1.1); }
+        .copyright { text-align: center; margin-top: 40px; border-top: 1px solid #166534; padding-top: 20px; }
+
+        @media (max-width: 780px) {
+            .menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .menu.active { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: white; padding: 20px; gap: 15px; box-shadow: 0 20px 20px rgba(0,0,0,0.1); z-index: 999; }
+            .logo-img { width: 35px; height: 35px; }
+            .logo-text { font-size: 0.7rem; }
+            .login-btn { padding: 8px 18px; font-size: 0.85rem; }
+            .hero-desc { padding: 20px; font-size: 1rem; }
+            .contact-wrapper { padding: 25px; flex-direction: column; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .social-row { gap: 15px; }
+            .social-links a { padding: 8px 18px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="menu" id="mainMenu">
+        <a href="#">হোম</a>
+        <a href="#courses">কোর্স</a>
+        <a href="#blog">ব্লগ</a>
+        <a href="#contact">যোগাযোগ</a>
+    </div>
+    <div class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+    <div class="logo-area">
+        <img src="logo.png" alt="Kanzul Ulum" class="logo-img" onerror="this.src='https://via.placeholder.com/45x45?text=KU'">
+        <span class="logo-text">Kanzul Ulum</span>
+    </div>
+    <button class="login-btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> লগইন</button>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <div class="section">
+        <div class="hero animate-fadeUp">
+            <div class="hero-desc">
+                বর্তমান পৃথিবীকে বুঝতে হলে ইংরেজি, বিজ্ঞান, রাজনীতি, অর্থনীতিসহ যেসব বিষয়ে জানাশোনা থাকা অপরিহার্য, সেসব বিষয়ে একাডেমিশিয়ানদের তত্ত্বাবধানে একাডেমিক কোর্স প্রস্তুত করা। মাদরাসা, স্কুল, কলেজ, ইউনিভার্সিটি–নির্বিশেষে সবার জন্য জ্ঞানকে এক্সেসিবল করে তোলা।
+            </div>
+            <button class="btn-primary" id="moreBtn">আরো জানুন <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Founder Card with honor.png -->
+        <div class="founder-card animate-zoom">
+            <div class="founder-img">
+                <img src="honor.png" alt="প্রফেসর ড. আরিফ হোসেন" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'">
+            </div>
+            <div class="founder-info">
+                <h3>Nazim Raiyan</h3>
+                <p><i class="fas fa-phone-alt"></i> +880 1818-367171 &nbsp;&nbsp;|&nbsp;&nbsp; <i class="fas fa-envelope"></i>nazim@kanzululum.com</p>
+                <div class="social-wrapper">
+                    <div class="social-row">
+                        <div class="social-links"><a href="https://www.facebook.com/nazimraiyanprofile"><i class="fab fa-facebook-f"></i> Facebook</a></div>
+                        <div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></div>
+                    </div>
+                    <div class="social-row">
+                        <div class="social-links"><a href="#"><i class="fab fa-twitter"></i> Twitter</a></div>
+                        <div class="social-links"><a href="#"><i class="fab fa-instagram"></i> Instagram</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <div class="section" id="courses">
+        <h2 style="font-size: 2.2rem; text-align: center; margin-bottom: 20px; color: #166534;">📚 আমাদের কোর্স</h2>
+        <div class="course-grid">
+            <div class="course-card animate-left">
+                <img class="course-thumb" src="https://picsum.photos/id/20/500/280" alt="English Course">
+                <div class="course-info">
+                    <div class="course-title">🎯 বিগিনার্স: ঘরে বসে জিরো থেকে মিড লেভেল ইংরেজি</div>
+                    <button class="start-btn" data-link="course-details.html">Start Learning <i class="fas fa-graduation-cap"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Buy Course -->
+    <div class="container">
+        <h2 style="font-size: 1.8rem; text-align: center; color: #166534;">💡 কিভাবে কোর্স কিনবেন?</h2>
+        <div class="howto-box animate-zoom">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Student Slider -->
+    <div class="section">
+        <h2 style="text-align: center; color: #166534;">🏆 সফল শিক্ষার্থী ও রিভিউ</h2>
+        <div class="swiper mySwiper animate-fadeUp">
+            <div class="swiper-wrapper" id="studentSlider"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <!-- Blog Posts -->
+    <div class="section" id="blog">
+        <div class="blog-header">
+            <h2 style="color: #166534;">📝 ব্লগ পোস্ট</h2>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-post animate-left">
+                <img class="blog-img" src="https://picsum.photos/id/26/400/250" alt="Blog">
+                <div class="blog-content">
+                    <h3>ইংরেজি শেখার স্মার্ট উপায়</h3>
+                    <p>আমাদের একাডেমিক কোর্স থেকে ইংরেজি শেখার টেকনিক, টিপস এবং রিয়েল লাইফ প্র্যাকটিস নিয়ে বিস্তারিত আলোচনা...</p>
+                </div>
+            </div>
+            <div class="blog-post animate-zoom">
+                <img class="blog-img" src="https://picsum.photos/id/29/400/250" alt="Blog">
+                <div class="blog-content">
+                    <h3>বাংলাদেশের অর্থনীতি ও ভবিষ্যৎ</h3>
+                    <p>ড. আরিফের বিশ্লেষণ ও করণীয় নিয়ে বিস্তারিত আলোচনা। অর্থনীতির ভবিষ্যৎ ও চ্যালেঞ্জ নিয়ে আয়োজন...</p>
+                </div>
+            </div>
+            <div class="blog-post animate-right">
+                <img class="blog-img" src="https://picsum.photos/id/22/400/250" alt="Blog">
+                <div class="blog-content">
+                    <h3>বিজ্ঞান ও প্রযুক্তির ভবিষ্যৎ</h3>
+                    <p>এআই, রোবোটিক্স এবং বিজ্ঞানের নতুন আবিষ্কার নিয়ে বিশদ আলোচনা। প্রযুক্তির যুগে আমাদের করণীয়...</p>
+                </div>
+            </div>
+        </div>
+        <div class="blog-btn">
+            <button class="show-more-btn" id="moreBlogBtn">আরো দেখুন <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="section" id="contact">
+        <h2 style="text-align: center; margin-bottom: 30px; color: #166534;">📞 যোগাযোগ করুন</h2>
+        <div class="contact-wrapper animate-left">
+            <div class="contact-form">
+                <input type="text" id="contactName" placeholder="আপনার নাম *">
+                <input type="text" id="contactPhone" placeholder="মোবাইল নাম্বার *">
+                <input type="email" id="contactEmail" placeholder="ইমেইল এড্রেস *">
+                <textarea rows="3" placeholder="আপনার বার্তা লিখুন..."></textarea>
+                <button class="submit-btn" id="submitContact"><i class="fas fa-paper-plane"></i> সাবমিট করুণ</button>
+            </div>
+            <div class="info-side">
+                <h3><i class="fas fa-map-marker-alt"></i> আমাদের অবস্থান</h3>
+                <p><i class="fas fa-location-dot"></i> ধানমন্ডি, রোড #২, ঢাকা - ১২০৯, বাংলাদেশ</p>
+                <p><i class="fas fa-phone"></i> +880 1712 345678</p>
+                <p><i class="fas fa-envelope"></i> info@kanzululum.com</p>
+                <iframe src="https://maps.google.com/maps?q=Dhaka&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Kanzul Ulum" class="footer-logo-img" onerror="this.src='https://via.placeholder.com/40x40?text=KU'">
+                <span class="footer-logo-text">Kanzul Ulum</span>
+            </div>
+            <p style="margin-top: 15px; line-height: 1.5;">মাল্টিডিসিপ্লিনারি শিক্ষায় আগ্রহী, দক্ষ, নেতৃত্বগুণসম্পন্ন মানবসম্পদ গড়ে তোলার লক্ষ্যে প্রয়োজনীয় শিক্ষামূলক ও দক্ষতামূলক কোর্স ও বইপত্র নিয়ে আসা।</p>
+        </div>
+        <div class="footer-col">
+            <h4>গুরুত্বপূর্ণ লিংক</h4>
+            <p><a href="#" style="color:#bbf7d0; text-decoration: none;">প্রাইভেসি পলিসি</a></p>
+            <p><a href="#" style="color:#bbf7d0; text-decoration: none;">শর্তাবলী</a></p>
+            <p><a href="#" style="color:#bbf7d0; text-decoration: none;">হেল্প সেন্টার</a></p>
+            <p><a href="#" style="color:#bbf7d0; text-decoration: none;">রিফান্ড পলিসি</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>কোম্পানি</h4>
+            <p>আমাদের সম্পর্কে</p>
+            <p>ক্যারিয়ার</p>
+            <p>ব্লগ</p>
+            <div class="footer-social" style="margin-top: 15px;">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 All Rights Reserved. Kanzul Ulum Learning Platform
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Mobile Menu
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const mainMenu = document.getElementById('mainMenu');
+    menuBtn.addEventListener('click', () => {
+        mainMenu.classList.toggle('active');
+    });
+
+    // Login Button
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        alert('লগইন পেজ শীঘ্রই আসছে। দয়া করে অপেক্ষা করুন।');
+    });
+
+    // More Button
+    document.getElementById('moreBtn').addEventListener('click', () => {
+        alert('আমাদের প্ল্যাটফর্ম মাদ্রাসা থেকে ইউনিভার্সিটি সকল শিক্ষার্থীদের জন্য উন্মুক্ত। বিস্তারিত জানতে কল করুন +880123456789');
+    });
+
+    // Start Learning Button
+    document.querySelectorAll('.start-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            alert('কোর্স বিস্তারিত পেজ শীঘ্রই আসছে। আপনি কোর্সটি কেনার জন্য অপেক্ষা করুন।');
+        });
+    });
+
+    // Student Slider Data
+    const students = [
+        { name: "রুমানা ইসলাম", img: "https://randomuser.me/api/portraits/women/68.jpg", stars: 5, review: "এই কোর্স আমার জীবন বদলে দিয়েছে! ইংরেজিতে এখন আমি অনেক কনফিডেন্ট।" },
+        { name: "শাহরিয়ার হোসেন", img: "https://randomuser.me/api/portraits/men/45.jpg", stars: 5, review: "অসাধারণ প্ল্যাটফর্ম। শিক্ষকদের গাইডলাইন সত্যিই অনন্য।" },
+        { name: "নাজমুল হক", img: "https://randomuser.me/api/portraits/men/22.jpg", stars: 4.5, review: "মিড লেভেল ইংরেজি কোর্স দারুণ। রোমাঞ্চকর লার্নিং এক্সপেরিয়েন্স।" },
+        { name: "তাসনিম জাহান", img: "https://randomuser.me/api/portraits/women/44.jpg", stars: 5, review: "সেরা লার্নিং প্ল্যাটফর্ম! প্রত্যেকের জন্য সুপারিশ করছি।" },
+        { name: "মিরাজ আহমেদ", img: "https://randomuser.me/api/portraits/men/91.jpg", stars: 4.5, review: "ইংরেজি শেখার জন্য সেরা জায়গা। দারুণ অভিজ্ঞতা।" }
+    ];
+    
+    const swiperWrapper = document.querySelector('#studentSlider');
+    if(swiperWrapper) {
+        students.forEach(s => {
+            let starHtml = '';
+            let fullStars = Math.floor(s.stars);
+            for(let i = 0; i < fullStars; i++) starHtml += '<i class="fas fa-star"></i>';
+            if(s.stars % 1 !== 0) starHtml += '<i class="fas fa-star-half-alt"></i>';
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'swiper-slide';
+            cardDiv.innerHTML = `
+                <div class="student-card">
+                    <img class="student-img" src="${s.img}" alt="${s.name}">
+                    <h3 style="color:#166534;">${s.name}</h3>
+                    <div class="stars">${starHtml}</div>
+                    <p style="font-style: italic; color:#14532d;">“${s.review}”</p>
+                </div>
+            `;
+            swiperWrapper.appendChild(cardDiv);
+        });
+    }
+    
+    // Swiper Initialize
+    const swiper = new Swiper('.mySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 25,
+        loop: true,
+        autoplay: { delay: 3200, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+        }
+    });
+
+    // Contact Submit
+    document.getElementById('submitContact').addEventListener('click', () => {
+        const name = document.getElementById('contactName').value;
+        const phone = document.getElementById('contactPhone').value;
+        const email = document.getElementById('contactEmail').value;
+        if(name && phone && email) {
+            alert(`ধন্যবাদ ${name}! আপনার বার্তা গ্রহণ করা হয়েছে। শীঘ্রই আমরা যোগাযোগ করবো।`);
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactEmail').value = '';
+        } else {
+            alert('দয়া করে নাম, মোবাইল এবং ইমেইল সঠিকভাবে পূরণ করুন');
+        }
+    });
+
+    // More Blog Button
+    document.getElementById('moreBlogBtn').addEventListener('click', () => {
+        alert('আমাদের ব্লগে আরও আর্টিকেল দেখতে শীঘ্রই আপডেট আসছে। সাথে থাকুন!');
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                entry.target.style.transform = 'translateX(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.course-card, .founder-card, .blog-post, .contact-wrapper, .howto-box').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
